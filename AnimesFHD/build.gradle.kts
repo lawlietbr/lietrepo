@@ -1,4 +1,4 @@
-version = 1
+version = 2
 
 cloudstream {
     description = "Animes legendados e dublados em português (PT-BR) pelo AnimesFHD."

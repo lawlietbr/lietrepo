@@ -76,4 +76,6 @@ data class Source(
     @JsonProperty("kind") val kind: String? = null,
     @JsonProperty("media_kind") val mediaKind: String? = null,
     @JsonProperty("native_video") val nativeVideo: Boolean? = null,
+    // Legenda do próprio player, quando vem à parte do vídeo.
+    @JsonProperty("subtitle_url") val subtitleUrl: String? = null,
 )
