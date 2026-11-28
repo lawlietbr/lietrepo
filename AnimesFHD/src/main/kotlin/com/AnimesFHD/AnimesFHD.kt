@@ -117,11 +117,17 @@ class AnimesFHD : MainAPI() {
             .filter { it.nativeVideo == true && it.kind != "embed" && !it.url.isNullOrBlank() }
         if (sources.isEmpty()) return false
 
-        // Legenda só faz sentido nos players legendados.
-        val subtitle = detail.episode?.subtitleUrl?.takeIf { it.isNotBlank() }?.let { absolute(it) }
-        if (subtitle != null && sources.any { it.audio != "dublado" }) {
-            subtitleCallback(newSubtitleFile("Português", subtitle))
+        // Legenda só faz sentido nos players legendados: a do episódio e a de cada player que traz a
+        // própria (à parte do vídeo), sem repetir o mesmo arquivo.
+        val subbed = sources.filter { it.audio != "dublado" }
+        val subtitles = LinkedHashMap<String, String>()
+        detail.episode?.subtitleUrl?.takeIf { it.isNotBlank() && subbed.isNotEmpty() }?.let { absolute(it) }
+            ?.let { subtitles.putIfAbsent(it, "Português") }
+        subbed.forEach { source ->
+            source.subtitleUrl?.takeIf { it.isNotBlank() }?.let { absolute(it) }
+                ?.let { subtitles.putIfAbsent(it, "Português - ${source.label?.takeIf { l -> l.isNotBlank() } ?: "Player"}") }
         }
+        subtitles.forEach { (url, name) -> subtitleCallback(newSubtitleFile(name, url)) }
 
         var found = false
         for (source in sources) {
@@ -137,6 +143,9 @@ class AnimesFHD : MainAPI() {
                 newExtractorLink(name, "$name - $label", url, if (isHls) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO) {
                     referer = "$mainUrl/"
                     quality = Qualities.Unknown.value
+                    // ExoPlayer lê HLS em fMP4: o servidor manda todas as qualidades (até 1080p),
+                    // e o player escolhe a que o aparelho decodifica.
+                    if (isHls) headers = mapOf("X-Hls-Fmp4" to "1")
                 },
             )
             found = true
