@@ -31,12 +31,12 @@ import java.util.Locale
 import java.util.TimeZone
 
 /**
- * AnimesFHD (https://animesfhd.net) pela API JSON pública do site.
+ * AnimesFHD (https://animesfhd.org) pela API JSON pública do site.
  * Cada temporada e cada áudio (dublado/legendado) é uma ficha no site; ao abrir uma,
  * os episódios do outro áudio da mesma temporada entram como Dub/Sub da mesma página.
  */
 class AnimesFHD : MainAPI() {
-    override var mainUrl = "https://animesfhd.net"
+    override var mainUrl = "https://animesfhd.org"
     override var name = "AnimesFHD"
     override var lang = "pt-br"
     override val hasMainPage = true
