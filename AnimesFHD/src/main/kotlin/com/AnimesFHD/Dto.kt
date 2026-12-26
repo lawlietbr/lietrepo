@@ -2,7 +2,7 @@ package com.AnimesFHD
 
 import com.fasterxml.jackson.annotation.JsonProperty
 
-// Respostas da API pública do AnimesFHD (https://animesfhd.net/api/...).
+// Respostas da API pública do AnimesFHD (https://animesfhd.org/api/...).
 // Campos desconhecidos são ignorados pelo leitor de JSON do CloudStream.
 
 data class SeriesPage(
